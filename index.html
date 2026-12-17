@@ -1,97 +1,40 @@
-<!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>coder-app-name</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <style>
-      /* 内联样式确保主题色立即生效，避免闪烁 */
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-      }
-      html.light,
-      html.light body {
-        background-color: #ffffff !important;
-        color: #000000;
-      }
-      html.dark,
-      html.dark body {
-        background-color: #1a1a1a !important;
-        color: #ffffff;
-      }
-    </style>
-    <script>
-      // 在 React 加载前立即设置主题，避免闪烁
-      (function () {
-        const isInIframe = window.self !== window.top;
-
-        function applyThemeToDOM(theme) {
-          document.documentElement.classList.remove("light", "dark");
-          document.documentElement.classList.add(theme);
-          document.documentElement.setAttribute("data-theme", theme);
-        }
-
-        if (isInIframe) {
-          // 监听父窗口主动推送的主题消息
-          window.addEventListener("message", function (event) {
-            if (event.data && typeof event.data.theme === "string") {
-              const theme = event.data.theme;
-              if (theme === "light" || theme === "dark") {
-                applyThemeToDOM(theme);
-              }
-            }
-          });
-        } else {
-          // 非 iframe 环境，使用默认 light 主题
-          applyThemeToDOM("light");
-        }
-      })();
-    </script>
-      <script>
-      (function () {
-        if (window.self === window.top) return;
-        var reported = {};
-        window.addEventListener("error", function (event) {
-          // 资源加载失败的 error 事件没有 message，此处仅上报 JS 运行时错误
-          if (!event || !event.message) return;
-          var key =
-            event.message + "|" + (event.filename || "") + "|" + (event.lineno || 0);
-          if (reported[key]) return; // 相同错误只上报一次，避免渲染循环刷屏
-          reported[key] = true;
-          try {
-            window.parent.postMessage(
-              {
-                type: "sandbox-runtime-error",
-                payload: {
-                  message: String(event.message).slice(0, 500),
-                  filename: event.filename || "",
-                  lineno: event.lineno || 0,
-                  colno: event.colno || 0,
-                  stack:
-                    event.error && event.error.stack
-                      ? String(event.error.stack).slice(0, 2000)
-                      : ""
-                }
-              },
-              "*"
-            );
-          } catch (e) {
-            /* 上报失败不影响页面运行 */
-          }
-        });
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Движение Луны вокруг Земли и Солнца</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Движение Луны вокруг Земли и Солнца 🌙</h1>
+        <div class="panels">
+            <div class="panel">
+                <h2>Вид сверху: Солнечная система</h2>
+                <canvas id="orbitCanvas" width="600" height="600"></canvas>
+                <div class="controls">
+                    <label>Скорость: <input type="range" id="speedControl" min="0.1" max="5" step="0.1" value="1"></label>
+                    <label>Масштаб: <input type="range" id="scaleControl" min="0.5" max="2" step="0.1" value="1"></label>
+                    <button id="pauseBtn">⏸ Пауза</button>
+                </div>
+            </div>
+            <div class="panel">
+                <h2>Фазы Луны (вид с Земли)</h2>
+                <canvas id="phaseCanvas" width="400" height="400"></canvas>
+                <div class="phase-info">
+                    <p id="phaseName" class="phase-name">🌑 Новолуние</p>
+                    <p id="dayInfo">День: 0</p>
+                    <p id="angleInfo">Угол: 0°</p>
+                </div>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="legend-item"><span class="dot sun"></span> Солнце</div>
+            <div class="legend-item"><span class="dot earth"></span> Земля</div>
+            <div class="legend-item"><span class="dot moon"></span> Луна</div>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
 </html>
