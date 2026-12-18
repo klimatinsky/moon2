@@ -9,24 +9,12 @@
 <body>
     <div class="container">
         <h1>🌍 Движение Луны вокруг Земли и Солнца 🌙</h1>
-        <div class="panels">
-            <div class="panel">
-                <h2>Вид сверху: Солнечная система</h2>
-                <canvas id="orbitCanvas" width="600" height="600"></canvas>
-                <div class="controls">
-                    <label>Скорость: <input type="range" id="speedControl" min="0.1" max="5" step="0.1" value="1"></label>
-                    <label>Масштаб: <input type="range" id="scaleControl" min="0.5" max="2" step="0.1" value="1"></label>
-                    <button id="pauseBtn">⏸ Пауза</button>
-                </div>
-            </div>
-            <div class="panel">
-                <h2>Фазы Луны (вид с Земли)</h2>
-                <canvas id="phaseCanvas" width="400" height="400"></canvas>
-                <div class="phase-info">
-                    <p id="phaseName" class="phase-name">🌑 Новолуние</p>
-                    <p id="dayInfo">День: 0</p>
-                    <p id="angleInfo">Угол: 0°</p>
-                </div>
+        <div class="main-panel">
+            <canvas id="mainCanvas" width="900" height="650"></canvas>
+            <div class="controls">
+                <label>Скорость: <input type="range" id="speedControl" min="0.1" max="5" step="0.1" value="1"></label>
+                <label>Масштаб: <input type="range" id="scaleControl" min="0.5" max="2" step="0.1" value="1"></label>
+                <button id="pauseBtn">⏸ Пауза</button>
             </div>
         </div>
         <div class="legend">

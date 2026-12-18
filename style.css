@@ -13,37 +13,23 @@ body {
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 960px;
     margin: 0 auto;
 }
 
 h1 {
     text-align: center;
-    font-size: 1.8rem;
+    font-size: 1.6rem;
     margin-bottom: 20px;
     text-shadow: 0 0 20px rgba(100, 150, 255, 0.5);
 }
 
-.panels {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.panel {
+.main-panel {
     background: rgba(20, 20, 60, 0.8);
     border: 1px solid rgba(100, 150, 255, 0.3);
     border-radius: 15px;
     padding: 20px;
     box-shadow: 0 0 30px rgba(50, 100, 200, 0.2);
-}
-
-.panel h2 {
-    text-align: center;
-    font-size: 1.1rem;
-    margin-bottom: 15px;
-    color: #a0c0ff;
 }
 
 canvas {
@@ -55,10 +41,11 @@ canvas {
 
 .controls {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 15px;
+    gap: 20px;
+    justify-content: center;
     align-items: center;
+    margin-top: 15px;
+    flex-wrap: wrap;
 }
 
 .controls label {
@@ -69,7 +56,7 @@ canvas {
 }
 
 .controls input[type="range"] {
-    width: 150px;
+    width: 130px;
     accent-color: #4a80ff;
 }
 
@@ -89,30 +76,12 @@ canvas {
     box-shadow: 0 0 15px rgba(74, 128, 255, 0.4);
 }
 
-.phase-info {
-    text-align: center;
-    margin-top: 15px;
-}
-
-.phase-name {
-    font-size: 1.3rem;
-    font-weight: bold;
-    color: #ffd700;
-    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
-}
-
-#dayInfo, #angleInfo {
-    font-size: 0.9rem;
-    color: #8899cc;
-    margin-top: 5px;
-}
-
 .legend {
     display: flex;
     justify-content: center;
     gap: 30px;
-    margin-top: 20px;
-    padding: 15px;
+    margin-top: 15px;
+    padding: 12px;
     background: rgba(20, 20, 60, 0.5);
     border-radius: 10px;
 }
@@ -145,14 +114,13 @@ canvas {
     box-shadow: 0 0 10px rgba(200, 200, 200, 0.4);
 }
 
-@media (max-width: 1100px) {
-    .panels {
-        flex-direction: column;
-        align-items: center;
-    }
-    
+@media (max-width: 960px) {
     canvas {
         max-width: 100%;
         height: auto;
+    }
+
+    .controls {
+        flex-direction: column;
     }
 }
