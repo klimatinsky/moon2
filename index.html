@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Движение Луны вокруг Земли и Солнца</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Движение Луны вокруг Земли и Солнца 🌙</h1>
+        <div class="main-panel">
+            <canvas id="mainCanvas" width="900" height="650"></canvas>
+            <div class="controls">
+                <label>Скорость: <input type="range" id="speedControl" min="0.1" max="5" step="0.1" value="1"></label>
+                <label>Масштаб: <input type="range" id="scaleControl" min="0.5" max="2" step="0.1" value="1"></label>
+                <button id="pauseBtn">⏸ Пауза</button>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="legend-item"><span class="dot sun"></span> Солнце</div>
+            <div class="legend-item"><span class="dot earth"></span> Земля</div>
+            <div class="legend-item"><span class="dot moon"></span> Луна</div>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
